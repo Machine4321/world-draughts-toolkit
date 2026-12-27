@@ -31,6 +31,7 @@ with open("board.svg", "w", encoding="utf-8") as f:
 
 - **Live 3400+ Elo AI Solver, Scanner & 360 Puzzles:** [https://nextcheckersmove.com](https://nextcheckersmove.com)
 - **Club & Blog Iframe Studio:** [https://nextcheckersmove.com/widgets.html](https://nextcheckersmove.com/widgets.html)
+- **Official CERN Zenodo DOI (CC BY 4.0):** [10.5281/zenodo.25684242](https://doi.org/10.5281/zenodo.25684242) ([record](https://zenodo.org/records/25684242))
 - **Full WDMB-400 Dataset (Hugging Face, CC BY 4.0):** [NextCheckersMove/world-draughts-tactical-benchmark](https://huggingface.co/datasets/NextCheckersMove/world-draughts-tactical-benchmark)
 - **Full WDMB-400 Dataset (Kaggle, CC BY 4.0):** [nextcheckersmove/world-draughts-tactical-benchmark](https://www.kaggle.com/datasets/nextcheckersmove/world-draughts-tactical-benchmark)
 - **Archive.org Mirror:** [world-draughts-multivariant-tactical-benchmark-wdmb-400](https://archive.org/details/world-draughts-multivariant-tactical-benchmark-wdmb-400)
