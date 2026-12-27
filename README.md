@@ -1,0 +1,41 @@
+# world-draughts-toolkit
+
+Zero-dependency open-source toolkit for **4 major world draughts & checkers geometries**, published by **[Next Checkers Move](https://nextcheckersmove.com)** under the MIT License.
+
+- **`<world-draughts-board>` Web Component** (`dist/world-draughts-widget.js`): 1-line embeddable interactive board supporting **Try Move** challenge mode and **Step Solution** replay.
+- **Pure-Python Library** (`python/world_draughts/`): Official coordinate mapping (`WCDF 1–32`, `FMJD 1–50`, `a1–h8` algebraic/orthogonal), `WDMB-400` dataset loader, and standalone vector SVG renderer.
+- **Bundled Showcase Sample** (`data/wdmb_400_sample_20.json`): 20 engine-verified multi-variant tactical positions (5 per geometry) from the open **WDMB-400** benchmark.
+
+## 1-Line HTML Embed (jsDelivr CDN)
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/Machine4321/world-draughts-toolkit@v1.0.0/dist/world-draughts-widget.js"></script>
+<world-draughts-board variant="10x10"></world-draughts-board>
+```
+
+Supported `variant` values: `8x8` (WCDF American/English), `shashki` (Russian Shashki / Brazilian Damas), `10x10` (FMJD International Draughts), `turkish` (64-square TDF Turkish Dama).
+
+## Python Usage
+
+```python
+from world_draughts import load_sample_20, index_to_label, render_svg
+
+positions = load_sample_20()
+print(positions[0]["id"], index_to_label(positions[0]["principal_variation_indices"][0][0], positions[0]["variant"]))
+svg = render_svg(positions[0], size_px=420)
+with open("board.svg", "w", encoding="utf-8") as f:
+    f.write(svg)
+```
+
+## Full Dataset & Live Tools
+
+- **Live 3400+ Elo AI Solver, Scanner & 360 Puzzles:** [https://nextcheckersmove.com](https://nextcheckersmove.com)
+- **Club & Blog Iframe Studio:** [https://nextcheckersmove.com/widgets.html](https://nextcheckersmove.com/widgets.html)
+- **Full WDMB-400 Dataset (Hugging Face, CC BY 4.0):** [NextCheckersMove/world-draughts-tactical-benchmark](https://huggingface.co/datasets/NextCheckersMove/world-draughts-tactical-benchmark)
+- **Full WDMB-400 Dataset (Kaggle, CC BY 4.0):** [nextcheckersmove/world-draughts-tactical-benchmark](https://www.kaggle.com/datasets/nextcheckersmove/world-draughts-tactical-benchmark)
+- **Archive.org Mirror:** [world-draughts-multivariant-tactical-benchmark-wdmb-400](https://archive.org/details/world-draughts-multivariant-tactical-benchmark-wdmb-400)
+- **Live Docs:** [https://machine4321.github.io/world-draughts-toolkit/](https://machine4321.github.io/world-draughts-toolkit/)
+
+## License
+
+MIT — Copyright (c) 2026 **Next Checkers Move** (`support@nextcheckersmove.com`).

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>world-draughts-toolkit — Open-Source &lt;world-draughts-board&gt; Web Component &amp; WDMB-400</title>
+  <meta name="description" content="Zero-dependency <world-draughts-board> Web Component, Python SVG renderer, and WDMB-400 multi-variant draughts benchmark loader for 8x8 WCDF, Shashki/Damas, 10x10 FMJD, and 64-square Turkish Dama.">
+  <script src="./dist/world-draughts-widget.js"></script>
+  <style>
+    body{margin:0;background:#020617;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.6}
+    .wrap{max-width:980px;margin:0 auto;padding:32px 18px 60px}
+    h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 8px;color:#f8fafc}
+    .sub{color:#94a3b8;max-width:740px;margin:0 0 22px}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+    .pill{background:#0f172a;border:1px solid #334155;color:#34d399;padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:700}
+    .pill:hover{border-color:#10b981}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .tab{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+    .tab.active{background:#059669;color:#fff;border-color:#10b981}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+    pre{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;overflow-x:auto;font-size:.85rem;color:#7dd3fc}
+    .btn{background:#059669;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+    .card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:18px;margin-top:24px}
+    a{color:#34d399}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1><code>&lt;world-draughts-board&gt;</code> Open-Source Toolkit</h1>
+    <p class="sub">Zero-dependency Web Component, pure-Python coordinate mapper &amp; SVG board renderer for all 4 major world draughts geometries: American/English 8×8 (WCDF), Russian Shashki / Brazilian Damas, International 10×10 (FMJD), and 64-square Turkish Dama (TDF).</p>
+    <div class="pills">
+      <a class="pill" href="https://nextcheckersmove.com" target="_blank" rel="noopener">🎯 Full 3400+ Elo AI Solver</a>
+      <a class="pill" href="https://nextcheckersmove.com/widgets.html" target="_blank" rel="noopener">🧩 Club Iframe Studio</a>
+      <a class="pill" href="https://huggingface.co/datasets/NextCheckersMove/world-draughts-tactical-benchmark" target="_blank" rel="noopener">🤗 Hugging Face WDMB-400</a>
+      <a class="pill" href="https://www.kaggle.com/datasets/nextcheckersmove/world-draughts-tactical-benchmark" target="_blank" rel="noopener">📊 Kaggle Benchmark</a>
+      <a class="pill" href="https://github.com/Machine4321/world-draughts-toolkit" target="_blank" rel="noopener">💻 GitHub (MIT)</a>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-v="8x8">🇺🇸 8×8 WCDF</button>
+      <button class="tab" data-v="shashki">🇷🇺/🇧🇷 Shashki / Damas</button>
+      <button class="tab" data-v="10x10">🌍 10×10 FMJD</button>
+      <button class="tab" data-v="turkish">🇹🇷 64-sq Turkish Dama</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <world-draughts-board id="demo" variant="8x8"></world-draughts-board>
+      </div>
+      <div>
+        <h2 style="margin-top:0;font-size:1.15rem">1-Line Embed via jsDelivr CDN</h2>
+        <pre id="snippet"></pre>
+        <button class="btn" id="copy-btn">Copy Embed Snippet</button>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:1rem">Python SVG &amp; WDMB-400 Loader (Zero Deps)</h3>
+          <pre>from world_draughts import load_sample_20, render_svg
+positions = load_sample_20()
+svg = render_svg(positions[0], size_px=420)
+open("board.svg", "w", encoding="utf-8").write(svg)</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const demo = document.getElementById("demo");
+    const snippet = document.getElementById("snippet");
+    function setVariant(v) {
+      demo.setAttribute("variant", v);
+      snippet.textContent =
+        '<script src="https://cdn.jsdelivr.net/gh/Machine4321/world-draughts-toolkit@v1.0.0/dist/world-draughts-widget.js"><\/script>\n' +
+        '<world-draughts-board variant="' + v + '"></world-draughts-board>';
+    }
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        setVariant(btn.dataset.v);
+      });
+    });
+    document.getElementById("copy-btn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(snippet.textContent);
+      const b = document.getElementById("copy-btn");
+      b.textContent = "Copied!";
+      setTimeout(() => b.textContent = "Copy Embed Snippet", 1500);
+    });
+    setVariant("8x8");
+  </script>
+</body>
+</html>
