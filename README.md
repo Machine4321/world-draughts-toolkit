@@ -19,10 +19,10 @@ Zero-dependency open-source toolkit for **4 major world draughts & checkers geom
 
 Supported `variant` values: `8x8` (WCDF American/English), `shashki` (Russian Shashki / Brazilian Damas), `10x10` (FMJD International Draughts), `turkish` (64-square TDF Turkish Dama).
 
-### Node.js / Bundlers (npm via GitHub)
+### Node.js / Bundlers (npm)
 
 ```bash
-npm install github:Machine4321/world-draughts-toolkit
+npm install world-draughts-toolkit
 ```
 
 ```js
@@ -30,10 +30,10 @@ const { idxToLabel, applyStep } = require("world-draughts-toolkit");
 const sample = require("world-draughts-toolkit/sample");
 ```
 
-### Python (pip via GitHub, zero dependencies)
+### Python (PyPI, zero dependencies)
 
 ```bash
-pip install git+https://github.com/Machine4321/world-draughts-toolkit.git
+pip install world-draughts
 ```
 
 ```python

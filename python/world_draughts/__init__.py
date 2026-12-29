@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-__version__ = "1.0.0"
+__version__ = "1.0.2"
 
 VARIANT_META: Dict[str, Dict[str, Any]] = {
     "american_8x8_wcdf": {"size": 8, "squares": 32, "mode": "diag", "notation": "WCDF_1_32", "label": "American / English 8x8"},
@@ -78,7 +78,11 @@ def load_jsonl(path: str | Path) -> List[Dict[str, Any]]:
 def load_sample_20(path: Optional[str | Path] = None) -> List[Dict[str, Any]]:
     """Load the bundled 20-position showcase sample (5 per variant)."""
     if path is None:
-        path = Path(__file__).resolve().parents[2] / "data" / "wdmb_400_sample_20.json"
+        pkg_sample = Path(__file__).resolve().parent / "wdmb_400_sample_20.json"
+        if pkg_sample.exists():
+            path = pkg_sample
+        else:
+            path = Path(__file__).resolve().parents[2] / "data" / "wdmb_400_sample_20.json"
     with open(path, "r", encoding="utf-8") as fh:
         return json.load(fh)
 
