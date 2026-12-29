@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+title: "world-draughts-toolkit: Zero-Dependency <world-draughts-board> Web Component & WDMB-400 Multi-Variant Draughts Benchmark Loader"
+message: "If you use this toolkit, Web Component, or the WDMB-400 benchmark loader in your research or software, please cite it using the metadata below."
+type: software
+authors:
+  - name: "Next Checkers Move"
+    website: "https://nextcheckersmove.com"
+doi: "10.5281/zenodo.25684242"
+repository-code: "https://github.com/Machine4321/world-draughts-toolkit"
+url: "https://machine4321.github.io/world-draughts-toolkit/"
+license: MIT
+version: 1.0.1
+date-released: "2026-12-29"
+abstract: "Zero-dependency <world-draughts-board> Web Component, pure-Python coordinate mapper and SVG board renderer, and WDMB-400 multi-variant tactical benchmark loader covering American/English 8x8 (WCDF), Russian Shashki / Brazilian Damas 8x8, International 10x10 (FMJD), and 64-square Turkish Dama (TDF)."
+keywords:
+  - checkers
+  - draughts
+  - shashki
+  - damas
+  - warcaby
+  - turkish-dama
+  - international-draughts
+  - web-components
+  - pdn
+  - ai-benchmark
+  - minimax
+  - nnue
+references:
+  - type: dataset
+    title: "World Draughts Multi-Variant Tactical Benchmark (WDMB-400)"
+    doi: "10.5281/zenodo.25684242"
+    url: "https://doi.org/10.5281/zenodo.25684242"
+    authors:
+      - name: "Next Checkers Move"
+  - type: software
+    title: "Next Checkers Move — Multi-Variant Checkers & Draughts Engine Platform"
+    url: "https://nextcheckersmove.com"
+    authors:
+      - name: "Next Checkers Move"

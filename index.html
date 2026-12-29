@@ -3,88 +3,344 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>world-draughts-toolkit — Open-Source &lt;world-draughts-board&gt; Web Component &amp; WDMB-400</title>
-  <meta name="description" content="Zero-dependency <world-draughts-board> Web Component, Python SVG renderer, and WDMB-400 multi-variant draughts benchmark loader for 8x8 WCDF, Shashki/Damas, 10x10 FMJD, and 64-square Turkish Dama.">
+  <title>world-draughts-toolkit — &lt;world-draughts-board&gt; Web Component &amp; WDMB-400 Benchmark Explorer</title>
+  <meta name="description" content="Interactive developer playground for the zero-dependency <world-draughts-board> Web Component, Python SVG renderer, and 20 verified WDMB-400 benchmark positions across 8x8 WCDF, Shashki/Damas, 10x10 FMJD, and 64-sq Turkish Dama.">
+  <link rel="canonical" href="https://machine4321.github.io/world-draughts-toolkit/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "world-draughts-toolkit",
+        "description": "Zero-dependency <world-draughts-board> Web Component, pure-Python coordinate mapper, SVG board renderer, and WDMB-400 multi-variant draughts benchmark loader.",
+        "codeRepository": "https://github.com/Machine4321/world-draughts-toolkit",
+        "url": "https://machine4321.github.io/world-draughts-toolkit/",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "version": "1.0.1",
+        "author": {
+          "@type": "Organization",
+          "name": "Next Checkers Move",
+          "url": "https://nextcheckersmove.com"
+        },
+        "sameAs": [
+          "https://github.com/Machine4321/world-draughts-toolkit",
+          "https://doi.org/10.5281/zenodo.25684242",
+          "https://huggingface.co/datasets/NextCheckersMove/world-draughts-tactical-benchmark",
+          "https://www.kaggle.com/datasets/nextcheckersmove/world-draughts-tactical-benchmark"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "WDMB-400 Multi-Variant Draughts Tactical Benchmark (20-Position Sample)",
+        "description": "Open benchmark sample of 20 engine-verified tactical combinations (5 each for 8x8 WCDF, Shashki/Damas, 10x10 FMJD, and 64-square Turkish Dama) from the WDMB-400 corpus.",
+        "url": "https://machine4321.github.io/world-draughts-toolkit/",
+        "identifier": "https://doi.org/10.5281/zenodo.25684242",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Organization",
+          "name": "Next Checkers Move",
+          "url": "https://nextcheckersmove.com"
+        },
+        "sameAs": [
+          "https://doi.org/10.5281/zenodo.25684242",
+          "https://huggingface.co/datasets/NextCheckersMove/world-draughts-tactical-benchmark",
+          "https://www.kaggle.com/datasets/nextcheckersmove/world-draughts-tactical-benchmark"
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="./dist/world-draughts-widget.js"></script>
   <style>
-    body{margin:0;background:#020617;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.6}
-    .wrap{max-width:980px;margin:0 auto;padding:32px 18px 60px}
-    h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 8px;color:#f8fafc}
-    .sub{color:#94a3b8;max-width:740px;margin:0 0 22px}
-    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-    .pill{background:#0f172a;border:1px solid #334155;color:#34d399;padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:700}
-    .pill:hover{border-color:#10b981}
-    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-    .tab{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
-    .tab.active{background:#059669;color:#fff;border-color:#10b981}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
-    pre{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;overflow-x:auto;font-size:.85rem;color:#7dd3fc}
-    .btn{background:#059669;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
-    .card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:18px;margin-top:24px}
-    a{color:#34d399}
+    :root{--bg:#020617;--surface:#0f172a;--surface2:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--green:#10b981;--green-lt:#34d399;--sky:#7dd3fc;--amber:#fbbf24}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+    .wrap{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+    h1{font-size:clamp(1.45rem,3.4vw,2.2rem);margin:0 0 8px;color:#f8fafc;line-height:1.2}
+    h1 code{background:rgba(16,185,129,.12);color:var(--green-lt);padding:2px 8px;border-radius:8px;font-size:.9em}
+    .eyebrow{display:inline-block;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:var(--sky);border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+    .sub{color:var(--muted);max-width:760px;margin:0 0 18px;font-size:.95rem}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+    .pill{background:var(--surface);border:1px solid var(--border);color:var(--green-lt);padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.82rem;font-weight:700}
+    .pill:hover{border-color:var(--green)}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .tab{background:var(--surface2);color:#cbd5e1;border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.88rem}
+    .tab.active{background:#059669;color:#fff;border-color:var(--green)}
+    .pos-strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;align-items:center}
+    .pos-label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+    .pos-chip{background:var(--surface);color:#cbd5e1;border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:.79rem;font-weight:700;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .pos-chip:hover{border-color:var(--sky);color:#fff}
+    .pos-chip.active{background:rgba(56,189,248,.18);border-color:var(--sky);color:#f8fafc}
+    .grid{display:grid;grid-template-columns:minmax(290px,420px) minmax(0,1fr);gap:22px;align-items:start}
+    @media(max-width:780px){.grid{grid-template-columns:1fr}}
+    .cta-deep{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;text-decoration:none;font-weight:800;font-size:.9rem;padding:11px 14px;border-radius:10px;border:1px solid var(--green);text-align:center}
+    .cta-deep:hover{filter:brightness(1.08)}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+    .card h2,.card h3{margin:0 0 10px;font-size:1rem;color:#f8fafc}
+    .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+    .meta-box{background:var(--bg);border:1px solid #1e293b;border-radius:8px;padding:8px 10px}
+    .meta-k{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+    .meta-v{display:block;font-size:.86rem;font-weight:800;color:#f8fafc;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:2px;word-break:break-word}
+    .meta-v.gold{color:var(--amber)}
+    .meta-v.green{color:var(--green-lt)}
+    .snippet-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+    .stab{background:var(--surface2);color:#cbd5e1;border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:.78rem;font-weight:700;cursor:pointer}
+    .stab.active{background:#0284c7;color:#fff;border-color:#38bdf8}
+    pre{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px;overflow-x:auto;font-size:.8rem;color:var(--sky);margin:0 0 10px;line-height:1.45}
+    .btn{background:#059669;color:#fff;border:0;border-radius:8px;padding:7px 13px;font-weight:700;cursor:pointer;font-size:.82rem}
+    .btn.secondary{background:var(--surface2);border:1px solid var(--border);color:#e2e8f0;margin-left:6px}
+    .pv-line{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;color:var(--green-lt);background:var(--bg);border:1px solid #1e293b;border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+    footer{margin-top:34px;padding-top:16px;border-top:1px solid #1e293b;font-size:.82rem;color:var(--muted);text-align:center}
+    a{color:var(--green-lt)}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1><code>&lt;world-draughts-board&gt;</code> Open-Source Toolkit</h1>
-    <p class="sub">Zero-dependency Web Component, pure-Python coordinate mapper &amp; SVG board renderer for all 4 major world draughts geometries: American/English 8×8 (WCDF), Russian Shashki / Brazilian Damas, International 10×10 (FMJD), and 64-square Turkish Dama (TDF).</p>
+    <div class="eyebrow">Open-Source Developer Toolkit &bull; MIT License &bull; v1.0.1</div>
+    <h1><code>&lt;world-draughts-board&gt;</code> &amp; WDMB-400 Benchmark Explorer</h1>
+    <p class="sub">Zero-dependency Web Component, pure-Python coordinate mapper, SVG board renderer, and interactive 20-position sample explorer for American/English 8×8 (WCDF), Russian Shashki / Brazilian Damas, International 10×10 (FMJD), and 64-square Turkish Dama (TDF).</p>
     <div class="pills">
       <a class="pill" href="https://nextcheckersmove.com" target="_blank" rel="noopener">🎯 Full 3400+ Elo AI Solver</a>
       <a class="pill" href="https://nextcheckersmove.com/widgets.html" target="_blank" rel="noopener">🧩 Club Iframe Studio</a>
       <a class="pill" href="https://doi.org/10.5281/zenodo.25684242" target="_blank" rel="noopener">🏛️ Zenodo DOI</a>
       <a class="pill" href="https://huggingface.co/datasets/NextCheckersMove/world-draughts-tactical-benchmark" target="_blank" rel="noopener">🤗 Hugging Face WDMB-400</a>
       <a class="pill" href="https://www.kaggle.com/datasets/nextcheckersmove/world-draughts-tactical-benchmark" target="_blank" rel="noopener">📊 Kaggle Benchmark</a>
-      <a class="pill" href="https://github.com/Machine4321/world-draughts-toolkit" target="_blank" rel="noopener">💻 GitHub (MIT)</a>
+      <a class="pill" href="https://github.com/Machine4321/world-draughts-toolkit" target="_blank" rel="noopener">💻 GitHub Source</a>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-v="8x8">🇺🇸 8×8 WCDF</button>
-      <button class="tab" data-v="shashki">🇷🇺/🇧🇷 Shashki / Damas</button>
-      <button class="tab" data-v="10x10">🌍 10×10 FMJD</button>
-      <button class="tab" data-v="turkish">🇹🇷 64-sq Turkish Dama</button>
+    <div class="tabs" role="tablist" aria-label="Draughts Geometry Variants">
+      <button type="button" class="tab active" data-v="8x8">🇺🇸 8×8 WCDF</button>
+      <button type="button" class="tab" data-v="shashki">🇷🇺/🇧🇷 Shashki / Damas</button>
+      <button type="button" class="tab" data-v="10x10">🌍 10×10 FMJD</button>
+      <button type="button" class="tab" data-v="turkish">🇹🇷 64-sq Turkish Dama</button>
+    </div>
+
+    <div class="pos-strip" id="pos-strip" aria-label="WDMB-400 Sample Positions">
+      <span class="pos-label">WDMB-400 Sample:</span>
     </div>
 
     <div class="grid">
       <div>
         <world-draughts-board id="demo" variant="8x8"></world-draughts-board>
+        <a id="deep-analyze-link" class="cta-deep" href="https://nextcheckersmove.com/" target="_blank" rel="noopener">
+          ⚡ Analyze Position at Depth 32 (3400+ Elo) →
+        </a>
       </div>
       <div>
-        <h2 style="margin-top:0;font-size:1.15rem">1-Line Embed via jsDelivr CDN</h2>
-        <pre id="snippet"></pre>
-        <button class="btn" id="copy-btn">Copy Embed Snippet</button>
         <div class="card">
-          <h3 style="margin:0 0 8px;font-size:1rem">Python SVG &amp; WDMB-400 Loader (Zero Deps)</h3>
-          <pre>from world_draughts import load_sample_20, render_svg
-positions = load_sample_20()
-svg = render_svg(positions[0], size_px=420)
-open("board.svg", "w", encoding="utf-8").write(svg)</pre>
+          <h2>Benchmark Position Inspector</h2>
+          <div class="meta-grid">
+            <div class="meta-box"><span class="meta-k">Position ID</span><span class="meta-v" id="meta-id">WDMB-WCDF-053</span></div>
+            <div class="meta-box"><span class="meta-k">Notation</span><span class="meta-v" id="meta-fmt">WCDF_1_32</span></div>
+            <div class="meta-box"><span class="meta-k">Side to Move</span><span class="meta-v" id="meta-turn">red</span></div>
+            <div class="meta-box"><span class="meta-k">Est. Difficulty</span><span class="meta-v gold" id="meta-elo">~2520 Elo</span></div>
+            <div class="meta-box"><span class="meta-k">Best Root Move</span><span class="meta-v green" id="meta-best">8-11</span></div>
+            <div class="meta-box"><span class="meta-k">Board Squares</span><span class="meta-v" id="meta-len">32</span></div>
+          </div>
+          <div style="font-size:.76rem;color:var(--muted);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Engine-Verified Principal Variation</div>
+          <div class="pv-line" id="meta-pv">8-11 15x8 3x12x19x26 20-16 26-30</div>
+        </div>
+
+        <div class="card">
+          <h3>Install &amp; Embed Snippets</h3>
+          <div class="snippet-tabs" role="tablist">
+            <button type="button" class="stab active" data-s="cdn">HTML (jsDelivr CDN)</button>
+            <button type="button" class="stab" data-s="npm">npm (GitHub)</button>
+            <button type="button" class="stab" data-s="pip">pip (Python)</button>
+            <button type="button" class="stab" data-s="json">Position JSON</button>
+          </div>
+          <pre id="snippet"></pre>
+          <button type="button" class="btn" id="copy-btn">Copy Snippet</button>
+          <a id="raw-json-link" class="btn secondary" href="./data/wdmb_400_sample_20.json" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">View All 20 JSON</a>
         </div>
       </div>
     </div>
+
+    <footer>
+      Open-source toolkit maintained by <a href="https://nextcheckersmove.com" target="_blank" rel="noopener">Next Checkers Move</a> &bull;
+      MIT Code &amp; CC BY 4.0 WDMB-400 Dataset &bull;
+      <a href="https://github.com/Machine4321/world-draughts-toolkit/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>
+    </footer>
   </div>
+
   <script>
+    const SHORT_TO_KEY = {
+      "8x8": "american_8x8_wcdf",
+      "shashki": "flying_king_8x8_shashki_damas",
+      "10x10": "international_10x10_fmjd",
+      "turkish": "turkish_64sq_tdf"
+    };
+    const SOLVER_BASE = {
+      "american_8x8_wcdf": "https://nextcheckersmove.com/",
+      "flying_king_8x8_shashki_damas": "https://nextcheckersmove.com/shashki.html",
+      "international_10x10_fmjd": "https://nextcheckersmove.com/international-draughts.html",
+      "turkish_64sq_tdf": "https://nextcheckersmove.com/turk-damasi.html"
+    };
+    const PIECE_CHARS = [".", "r", "b", "R", "B"];
+
+    const FALLBACK_BY_KEY = {
+      american_8x8_wcdf: [{
+        id: "WDMB-WCDF-053", variant: "american_8x8_wcdf", notation_format: "WCDF_1_32",
+        side_to_move: "red",
+        squares_numeric: [1,0,1,1,2,0,0,1,0,0,0,0,0,0,2,2,0,0,0,2,0,0,2,0,2,0,0,2,0,0,0,0],
+        best_move_notation: "8-11",
+        principal_variation_notation: ["8-11","15x8","3x12x19x26","20-16","26-30"],
+        principal_variation_indices: [[7,10],[14,7],[2,11,18,25],[19,15],[25,29]],
+        estimated_elo: 2520
+      }],
+      flying_king_8x8_shashki_damas: [{
+        id: "WDMB-SHAS-035", variant: "flying_king_8x8_shashki_damas", notation_format: "ALGEBRAIC_a1_h8",
+        side_to_move: "red",
+        squares_numeric: [1,1,1,1,1,0,1,1,1,2,1,1,0,0,0,0,2,0,0,0,0,2,0,2,2,2,2,2,2,0,2,2],
+        best_move_notation: "e7xc5xa3xc1xg5",
+        principal_variation_notation: ["e7xc5xa3xc1xg5","c3-b4","b8-c7","b4-a5","d8-e7"],
+        principal_variation_indices: [[6,13,20,29,15],[21,16],[0,5],[16,12],[1,6]],
+        estimated_elo: 2170
+      }],
+      international_10x10_fmjd: [{
+        id: "WDMB-FMJD-040", variant: "international_10x10_fmjd", notation_format: "FMJD_1_50",
+        side_to_move: "black",
+        squares_numeric: [0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,2,1,1,0,0,0,0,0,0,0,2,2,2,0,2,2,0,0,0,2,2,0,2,0,0],
+        best_move_notation: "37-32",
+        principal_variation_notation: ["37-32","28x37","41x32x21x12x3x14x23","6-11","23-18"],
+        principal_variation_indices: [[36,31],[27,36],[40,31,20,11,2,13,22],[5,10],[22,17]],
+        estimated_elo: 2550
+      }],
+      turkish_64sq_tdf: [{
+        id: "WDMB-TURK-052", variant: "turkish_64sq_tdf", notation_format: "ALGEBRAIC_a1_h8",
+        side_to_move: "black",
+        squares_numeric: [0,0,4,0,0,0,0,0,1,1,0,1,0,1,0,0,0,1,0,0,1,0,1,0,1,0,0,0,0,1,0,1,0,2,0,1,0,0,2,0,2,2,0,0,2,2,2,0,2,2,2,2,2,0,0,2,0,0,0,0,0,0,0,0],
+        best_move_notation: "b4-b5",
+        principal_variation_notation: ["b4-b5","b6xb4","b3xb5","a5xc5","c8xc4xe4xe7xg7xg5xd5xd8"],
+        principal_variation_indices: [[33,25],[17,33],[41,25],[24,26],[2,34,36,12,14,30,27,3]],
+        estimated_elo: 2550
+      }]
+    };
+
     const demo = document.getElementById("demo");
-    const snippet = document.getElementById("snippet");
-    function setVariant(v) {
-      demo.setAttribute("variant", v);
-      snippet.textContent =
-        '<script src="https://cdn.jsdelivr.net/gh/Machine4321/world-draughts-toolkit@v1.0.0/dist/world-draughts-widget.js"><\/script>\n' +
-        '<world-draughts-board variant="' + v + '"></world-draughts-board>';
+    const posStrip = document.getElementById("pos-strip");
+    const snippetEl = document.getElementById("snippet");
+    const deepLinkEl = document.getElementById("deep-analyze-link");
+
+    let grouped = Object.assign({}, FALLBACK_BY_KEY);
+    let activeShort = "8x8";
+    let activePos = grouped.american_8x8_wcdf[0];
+    let activeSnippetTab = "cdn";
+
+    function encodeBoard(arr) {
+      return (arr || []).map(v => PIECE_CHARS[v] || ".").join("");
     }
+
+    function buildDeepLink(pos) {
+      const base = SOLVER_BASE[pos.variant] || SOLVER_BASE.american_8x8_wcdf;
+      const boardStr = encodeBoard(pos.squares_numeric);
+      const turn = (pos.side_to_move || "red").toLowerCase();
+      return `${base}?board=${encodeURIComponent(boardStr)}&turn=${encodeURIComponent(turn)}&rmd=1`;
+    }
+
+    function renderSnippet() {
+      if (activeSnippetTab === "cdn") {
+        snippetEl.textContent =
+          '<script src="https://cdn.jsdelivr.net/gh/Machine4321/world-draughts-toolkit@v1.0.0/dist/world-draughts-widget.js"><\/script>\n' +
+          '<world-draughts-board variant="' + activeShort + '"></world-draughts-board>';
+      } else if (activeSnippetTab === "npm") {
+        snippetEl.textContent =
+          'npm install github:Machine4321/world-draughts-toolkit\n\n' +
+          'const { idxToLabel, applyStep } = require("world-draughts-toolkit");\n' +
+          'const sample = require("world-draughts-toolkit/sample");';
+      } else if (activeSnippetTab === "pip") {
+        snippetEl.textContent =
+          'pip install git+https://github.com/Machine4321/world-draughts-toolkit.git\n\n' +
+          'from world_draughts import load_sample_20, render_svg\n' +
+          'positions = [p for p in load_sample_20() if p["variant"] == "' + activePos.variant + '"]\n' +
+          'open("board.svg", "w", encoding="utf-8").write(render_svg(positions[0], size_px=420))';
+      } else {
+        const preview = {
+          id: activePos.id,
+          variant: activePos.variant,
+          notation_format: activePos.notation_format,
+          side_to_move: activePos.side_to_move,
+          estimated_elo: activePos.estimated_elo,
+          best_move_notation: activePos.best_move_notation || (activePos.principal_variation_notation || [])[0],
+          principal_variation_notation: activePos.principal_variation_notation,
+          squares_numeric: activePos.squares_numeric
+        };
+        snippetEl.textContent = JSON.stringify(preview, null, 2);
+      }
+    }
+
+    function selectPosition(pos, chipIdx) {
+      activePos = pos;
+      if (typeof demo.setPosition === "function") {
+        demo.setPosition(pos);
+      }
+      document.getElementById("meta-id").textContent = pos.id || "—";
+      document.getElementById("meta-fmt").textContent = pos.notation_format || "—";
+      document.getElementById("meta-turn").textContent = (pos.side_to_move || "red").toUpperCase();
+      document.getElementById("meta-elo").textContent = "~" + (pos.estimated_elo || 2000) + " Elo";
+      document.getElementById("meta-best").textContent = pos.best_move_notation || (pos.principal_variation_notation || [])[0] || "—";
+      document.getElementById("meta-len").textContent = String((pos.squares_numeric || []).length);
+      document.getElementById("meta-pv").textContent = (pos.principal_variation_notation || []).join(" ");
+      deepLinkEl.href = buildDeepLink(pos);
+      posStrip.querySelectorAll(".pos-chip").forEach((c, i) => c.classList.toggle("active", i === chipIdx));
+      renderSnippet();
+    }
+
+    function renderVariant(shortV) {
+      activeShort = shortV;
+      const key = SHORT_TO_KEY[shortV] || "american_8x8_wcdf";
+      const list = grouped[key] || FALLBACK_BY_KEY[key];
+      posStrip.innerHTML = '<span class="pos-label">WDMB-400 Sample:</span>';
+      list.forEach((pos, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pos-chip" + (idx === 0 ? " active" : "");
+        btn.textContent = pos.id + " · ~" + (pos.estimated_elo || 2000);
+        btn.addEventListener("click", () => selectPosition(pos, idx));
+        posStrip.appendChild(btn);
+      });
+      selectPosition(list[0], 0);
+    }
+
     document.querySelectorAll(".tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        setVariant(btn.dataset.v);
+        renderVariant(btn.dataset.v);
+      });
+    });
+    document.querySelectorAll(".stab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".stab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSnippetTab = btn.dataset.s;
+        renderSnippet();
       });
     });
     document.getElementById("copy-btn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(snippet.textContent);
+      navigator.clipboard?.writeText(snippetEl.textContent);
       const b = document.getElementById("copy-btn");
       b.textContent = "Copied!";
-      setTimeout(() => b.textContent = "Copy Embed Snippet", 1500);
+      setTimeout(() => b.textContent = "Copy Snippet", 1500);
     });
-    setVariant("8x8");
+
+    renderVariant("8x8");
+
+    fetch("./data/wdmb_400_sample_20.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!Array.isArray(data) || !data.length) return;
+        const nextGrouped = {};
+        data.forEach(p => {
+          if (!nextGrouped[p.variant]) nextGrouped[p.variant] = [];
+          nextGrouped[p.variant].push(p);
+        });
+        grouped = Object.assign({}, FALLBACK_BY_KEY, nextGrouped);
+        renderVariant(activeShort);
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>

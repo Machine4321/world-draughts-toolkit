@@ -1,12 +1,24 @@
 {
   "name": "world-draughts-toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency <world-draughts-board> Web Component, SVG Renderer, and WDMB-400 Multi-Variant Draughts Benchmark Loader (8x8 WCDF, Shashki/Damas, 10x10 FMJD, 64-sq Turkish Dama).",
   "main": "dist/world-draughts-widget.js",
+  "jsdelivr": "dist/world-draughts-widget.js",
+  "unpkg": "dist/world-draughts-widget.js",
+  "exports": {
+    ".": "./dist/world-draughts-widget.js",
+    "./sample": "./data/wdmb_400_sample_20.json"
+  },
   "homepage": "https://nextcheckersmove.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Machine4321/world-draughts-toolkit.git"
+    "url": "git+https://github.com/Machine4321/world-draughts-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Machine4321/world-draughts-toolkit/issues"
+  },
+  "scripts": {
+    "test": "node test_widget.js"
   },
   "keywords": [
     "checkers",
@@ -16,9 +28,12 @@
     "turkish-dama",
     "shashki",
     "damas",
+    "warcaby",
     "pdn",
     "svg",
-    "ai-benchmark"
+    "ai-benchmark",
+    "minimax",
+    "nnue"
   ],
   "author": "Next Checkers Move (https://nextcheckersmove.com)",
   "license": "MIT",
@@ -26,6 +41,7 @@
     "dist/",
     "data/",
     "python/",
+    "CITATION.cff",
     "README.md",
     "LICENSE"
   ]
