@@ -74,7 +74,9 @@
     .pos-chip:hover{border-color:var(--sky);color:#fff}
     .pos-chip.active{background:rgba(56,189,248,.18);border-color:var(--sky);color:#f8fafc}
     .grid{display:grid;grid-template-columns:minmax(290px,420px) minmax(0,1fr);gap:22px;align-items:start}
-    @media(max-width:780px){.grid{grid-template-columns:1fr}}
+    .grid>div{min-width:0}
+    world-draughts-board{display:block;max-width:100%}
+    @media(max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}h1 code{font-size:.82em;word-break:break-word}}
     .cta-deep{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;text-decoration:none;font-weight:800;font-size:.9rem;padding:11px 14px;border-radius:10px;border:1px solid var(--green);text-align:center}
     .cta-deep:hover{filter:brightness(1.08)}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
