@@ -7,11 +7,12 @@ authors:
     website: "https://nextcheckersmove.com"
 doi: "10.5281/zenodo.25684242"
 repository-code: "https://github.com/Machine4321/world-draughts-toolkit"
-url: "https://machine4321.github.io/world-draughts-toolkit/"
+repository-artifact: "https://jsr.io/@nextcheckersmove/world-draughts-toolkit"
+url: "https://nextcheckersmove.com"
 license: MIT
-version: 1.0.1
-date-released: "2026-12-29"
-abstract: "Zero-dependency <world-draughts-board> Web Component, pure-Python coordinate mapper and SVG board renderer, and WDMB-400 multi-variant tactical benchmark loader covering American/English 8x8 (WCDF), Russian Shashki / Brazilian Damas 8x8, International 10x10 (FMJD), and 64-square Turkish Dama (TDF)."
+version: 1.0.3
+date-released: "2027-01-02"
+abstract: "Zero-dependency <world-draughts-board> Web Component, TypeScript/JSR & Python coordinate mapper, standalone vector SVG renderer, and WDMB-400 multi-variant tactical benchmark loader covering American/English 8x8 (WCDF), Russian Shashki / Brazilian Damas 8x8, International 10x10 (FMJD), and 64-square Turkish Dama (TDF)."
 keywords:
   - checkers
   - draughts
@@ -30,6 +31,12 @@ references:
     title: "World Draughts Multi-Variant Tactical Benchmark (WDMB-400)"
     doi: "10.5281/zenodo.25684242"
     url: "https://doi.org/10.5281/zenodo.25684242"
+    authors:
+      - name: "Next Checkers Move"
+  - type: manual
+    title: "World Draughts & Checkers Open Educational Workbooks & Multilingual Rules Reference (9-Volume Collection)"
+    doi: "10.5281/zenodo.25685212"
+    url: "https://doi.org/10.5281/zenodo.25685212"
     authors:
       - name: "Next Checkers Move"
   - type: software

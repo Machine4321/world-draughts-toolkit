@@ -19,6 +19,20 @@ Zero-dependency open-source toolkit for **4 major world draughts & checkers geom
 
 Supported `variant` values: `8x8` (WCDF American/English), `shashki` (Russian Shashki / Brazilian Damas), `10x10` (FMJD International Draughts), `turkish` (64-square TDF Turkish Dama).
 
+### TypeScript / Deno / Modern ESM (JSR)
+
+```bash
+npx jsr add @nextcheckersmove/world-draughts-toolkit
+```
+
+```ts
+import { loadSample20, idxToLabel, renderSvg } from "@nextcheckersmove/world-draughts-toolkit";
+
+const positions = loadSample20("10x10");
+console.log(positions[0].id, idxToLabel(positions[0].principal_variation_indices[0][0], "10x10"));
+const svg = renderSvg(positions[0], { sizePx: 420 });
+```
+
 ### Node.js / Bundlers (npm)
 
 ```bash

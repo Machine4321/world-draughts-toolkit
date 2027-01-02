@@ -1,0 +1,16 @@
+{
+  "name": "@nextcheckersmove/world-draughts-toolkit",
+  "version": "1.0.3",
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "publish": {
+    "include": [
+      "mod.ts",
+      "data/wdmb_400_sample_20.json",
+      "dist/world-draughts-widget.js",
+      "CITATION.cff",
+      "README.md",
+      "LICENSE"
+    ]
+  }
+}
