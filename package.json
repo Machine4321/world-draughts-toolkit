@@ -1,12 +1,13 @@
 {
   "name": "world-draughts-toolkit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Zero-dependency <world-draughts-board> Web Component, SVG Renderer, and WDMB-400 Multi-Variant Draughts Benchmark Loader (8x8 WCDF, Shashki/Damas, 10x10 FMJD, 64-sq Turkish Dama).",
   "main": "dist/world-draughts-widget.js",
   "jsdelivr": "dist/world-draughts-widget.js",
   "unpkg": "dist/world-draughts-widget.js",
   "exports": {
     ".": "./dist/world-draughts-widget.js",
+    "./ts": "./mod.ts",
     "./sample": "./data/wdmb_400_sample_20.json"
   },
   "homepage": "https://nextcheckersmove.com",
@@ -44,6 +45,8 @@
   "files": [
     "dist/",
     "data/",
+    "mod.ts",
+    "jsr.json",
     "CITATION.cff",
     "README.md",
     "LICENSE"
